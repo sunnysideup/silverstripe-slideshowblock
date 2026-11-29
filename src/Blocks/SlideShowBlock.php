@@ -12,6 +12,7 @@ use SilverStripe\Forms\GridField\GridFieldAddNewButton;
 use SilverStripe\Forms\GridField\GridFieldConfig_RecordEditor;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\ORM\HasManyList;
+use SilverStripe\View\Requirements;
 use Sunnysideup\SlideShowBlock\Slides\SlideShowBlockSlide;
 use Symbiote\GridFieldExtensions\GridFieldAddNewMultiClass;
 use Symbiote\GridFieldExtensions\GridFieldOrderableRows;
@@ -170,9 +171,9 @@ class SlideShowBlock extends BaseElement
     public function requireAssets(): void
     {
         $module = static::resourceModule();
-        // Requirements::css($module . ':client/dist/main.css');
-        // Requirements::javascript($module . ':client/dist/runtime.js', ['defer' => true]);
-        // Requirements::javascript($module . ':client/dist/app.js', ['defer' => true]);
+        Requirements::css($module . ':client/dist/main.css');
+        Requirements::javascript($module . ':client/dist/runtime.js', ['defer' => true]);
+        Requirements::javascript($module . ':client/dist/app.js', ['defer' => true]);
     }
 
     public static function resourceModule(): string
