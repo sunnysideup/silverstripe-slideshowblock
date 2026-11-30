@@ -1,4 +1,4 @@
-# Slide show block for Silverstripe 5
+# Slide show block for Silverstripe 6
 
 An Elemental block that tells a story as a deck of slides. On phones the slides
 stack; from 48rem up they become a swipeable deck with dots, arrows, keyboard
@@ -13,8 +13,8 @@ composer require sunnysideup/slideshowblock
 vendor/bin/sake dev/build flush=1
 ```
 
-It needs `dnadesign/silverstripe-elemental` ^5 and
-`symbiote/silverstripe-gridfieldextensions` ^4.
+It needs `dnadesign/silverstripe-elemental` ^6 and
+`symbiote/silverstripe-gridfieldextensions` ^5.2.
 
 If you copy the module into your project instead, update `resource_module` in
 `_config/slideshowblock.yml` so the CSS and JS can be found.
