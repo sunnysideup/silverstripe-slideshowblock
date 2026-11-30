@@ -64,18 +64,11 @@ class SlideShowBlockImportTask extends BuildTask
         $this->warnings = [];
 
         $fileLocation = (string) ($input->getOption('file') ?: static::config()->get('default_file'));
-        // @TODO (SS6 upgrade) this line overrides the "file" option (kept from the original code).
-        $fileLocation = 'app/_content/ship-shape-hosting.yml';
-
         $file = $this->resolveFile($fileLocation);
         if ($file === null) {
-            // @TODO (SS6 upgrade) this returns file contents, not a path (kept from the original code).
-            $file = file_get_contents(Path::join(BASE_PATH, $fileLocation));
-            if (! $file) {
-                $this->say('Could not find the YAML file. Check the "file" option.', 'error');
+            $this->say('Could not find the YAML file. Check the "file" option.', 'error');
 
-                return Command::FAILURE;
-            }
+            return Command::FAILURE;
         }
 
         $this->say('Reading ' . $file);
